@@ -1,10 +1,13 @@
 /* 보유 기록 홈과 별도 입력 패널의 밀도·반응형 배치를 정의한다. */
 .portfolio-home { display: grid; gap: 24px; max-width: 1280px; margin-inline: auto; }
-.portfolio-hero { display: grid; gap: 8px; padding: 36px 32px; border-radius: 24px; background: linear-gradient(135deg, color-mix(in srgb, var(--ant-color-primary) 10%, var(--ant-color-bg-container)), var(--ant-color-bg-container)); }
-.portfolio-hero-label { font-size: 13px; font-weight: 700; color: var(--ant-color-text-secondary); }
-.portfolio-hero-amount { font-size: 48px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.portfolio-hero-caption { font-size: 12px; color: var(--ant-color-text-secondary); }
-@media (max-width: 599px) { .portfolio-hero { padding: 24px 20px; border-radius: 20px; } .portfolio-hero-amount { font-size: 34px; } }
+.portfolio-hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 32px 28px; border-radius: 28px; background: var(--fw-hero-bg); overflow: hidden; isolation: isolate; }
+.portfolio-hero-text { display: grid; gap: 6px; min-width: 0; }
+.portfolio-hero-label { font-size: 13px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--fw-hero-text-soft); }
+.portfolio-hero-amount { font-size: 64px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.02; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; color: var(--fw-hero-text); }
+.portfolio-hero-caption { font-size: 12px; color: var(--fw-hero-text-soft); }
+.portfolio-hero-mascot { width: 168px; height: 168px; object-fit: contain; flex-shrink: 0; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.3)); justify-self: end; }
+@media (max-width: 767px) { .portfolio-hero-mascot { width: 108px; height: 108px; } .portfolio-hero-amount { font-size: 48px; } }
+@media (max-width: 599px) { .portfolio-hero { grid-template-columns: 1fr; padding: 24px 20px; border-radius: 22px; } .portfolio-hero-mascot { display: none; } .portfolio-hero-amount { font-size: 38px; } }
 .investment-style-entry { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; padding: 20px; border: 1px solid var(--ant-color-border); border-radius: 16px; background: var(--ant-color-bg-container); }
 .investment-style-entry h3 { margin: 0 0 8px; font-size: 18px; }
 .investment-style-entry p { color: var(--ant-color-text-secondary); margin: 4px 0; line-height: 1.6; }
@@ -22,8 +25,8 @@
 .portfolio-finding { display: grid; gap: 8px; padding: 18px 22px; border-radius: 16px; background: color-mix(in srgb, var(--ant-color-primary) 7%, var(--ant-color-bg-container)); }.portfolio-finding strong { font-size: 18px; line-height: 1.5; }
 .portfolio-finding a { min-height: 44px; display: flex; align-items: center; }
 .portfolio-home-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr); gap: 28px; }
-.portfolio-holdings,.portfolio-allocation { min-width: 0; background: var(--ant-color-bg-container); padding: 22px; border-radius: 18px; }
-.portfolio-home h3 { font-size: 20px; margin: 0 0 12px; }.portfolio-section-heading { display: flex; justify-content: space-between; gap: 12px; }
+.portfolio-holdings,.portfolio-allocation { min-width: 0; padding-top: 20px; border-top: 1px solid var(--ant-color-border-secondary); }
+.portfolio-home h3 { font-size: 20px; margin: 0 0 12px; letter-spacing: -0.01em; }.portfolio-section-heading { display: flex; justify-content: space-between; gap: 12px; }
 .portfolio-coverage,.portfolio-allocation p { color: var(--ant-color-text-secondary); font-size: 13px; line-height: 1.6; }
 .portfolio-holding-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; padding: 18px 0; border-bottom: 1px solid var(--ant-color-border-secondary); }
 .portfolio-holding-row > div:first-child,.portfolio-holding-value { display: grid; gap: 4px; }.portfolio-holding-row > .ant-space { grid-column: 1/-1; justify-self: end; }
@@ -45,7 +48,7 @@
 .portfolio-finding:focus,.portfolio-holdings:focus { outline: 2px solid var(--ant-color-primary); outline-offset: 4px; }
 .portfolio-details { scroll-margin-top: 140px; }
 @media (max-width: 899px) { .portfolio-home-grid { grid-template-columns: 1fr; gap: 18px; }.portfolio-allocation { order: 0; }.portfolio-home { gap: 18px; }.portfolio-summary { padding: 18px; flex-wrap: wrap; }.portfolio-summary > div:last-child { font-size: 13px; }.portfolio-finding { padding: 16px 18px; }.portfolio-finding strong { font-size: 16px; } }
-@media (max-width: 599px) { .portfolio-home-heading h2 { font-size: 24px; }.portfolio-home-heading p { font-size: 13px; }.portfolio-holdings,.portfolio-allocation { padding: 18px; }.portfolio-holding-row { grid-template-columns: 1fr; }.portfolio-holding-value { text-align: left; }.portfolio-holding-row > .ant-space { grid-column: 1; grid-row: 2; justify-self: end; }.portfolio-holding-value { grid-row: 3; }.portfolio-summary .ant-statistic-content { font-size: 28px; }.portfolio-summary > div:last-child small:first-of-type { display: none; }.portfolio-summary > div:last-child { gap: 4px; }.portfolio-summary { gap: 8px; } }
+@media (max-width: 599px) { .portfolio-home-heading h2 { font-size: 24px; }.portfolio-home-heading p { font-size: 13px; }.portfolio-holdings,.portfolio-allocation { padding-top: 16px; }.portfolio-holding-row { grid-template-columns: 1fr; }.portfolio-holding-value { text-align: left; }.portfolio-holding-row > .ant-space { grid-column: 1; grid-row: 2; justify-self: end; }.portfolio-holding-value { grid-row: 3; }.portfolio-summary .ant-statistic-content { font-size: 28px; }.portfolio-summary > div:last-child small:first-of-type { display: none; }.portfolio-summary > div:last-child { gap: 4px; }.portfolio-summary { gap: 8px; } }
 
 .portfolio-summary { border-radius: 16px 16px 0 0; padding-bottom: 12px; }
 .portfolio-summary + .portfolio-finding { margin-top: -20px; border-radius: 0 0 16px 16px; background: var(--ant-color-bg-container); border-top: 1px solid var(--ant-color-border-secondary); }
@@ -76,15 +79,15 @@
 .checkup-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
 .checkup-heading h3,.checkup-heading h4,.checkup-heading p { margin: 0; }
 .checkup-heading p { margin-top: 6px; color: var(--ant-color-text-secondary); }
-.checkup-data { display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, .7fr); gap: 20px; padding: 20px; border-radius: 16px; background: var(--ant-color-bg-container); }
+.checkup-data { display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, .7fr); gap: 20px; padding-top: 18px; border-top: 1px solid var(--ant-color-border-secondary); }
 .checkup-data > div { display: grid; gap: 6px; }
 .checkup-data strong { font-size: 28px; line-height: 1.35; overflow-wrap: anywhere; }
 .checkup-data span,.checkup-data p,.checkup-content small { color: var(--ant-color-text-secondary); }
 .checkup-data p { margin: 0; font-size: 13px; line-height: 1.7; align-self: center; }
 .checkup-findings { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 14px; }
-.checkup-findings article,.checkup-no-prices,.checkup-comparison,.checkup-news { background: var(--ant-color-bg-container); border: 1px solid var(--ant-color-border-secondary); border-radius: 16px; padding: 20px; min-width: 0; }
+.checkup-findings article,.checkup-no-prices,.checkup-comparison,.checkup-news { background: var(--ant-color-fill-quaternary); border-radius: 14px; padding: 20px; min-width: 0; }
 .checkup-findings article { display: flex; flex-direction: column; gap: 10px; }
-.checkup-findings article > span { color: var(--ant-color-text-secondary); font-size: 12px; }
+.checkup-findings article > span { color: var(--fw-accent); font-size: 12px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; }
 .checkup-findings h4 { margin: 0; font-size: 20px; line-height: 1.5; overflow-wrap: anywhere; }
 .checkup-findings p { margin: 0; font-size: 13px; line-height: 1.7; color: var(--ant-color-text-secondary); }
 .checkup-findings article > div { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: auto; }
@@ -117,7 +120,7 @@
 .holding-note-date-control .ant-picker-input > input { cursor: pointer; }
 .holding-note-date-control > .ant-btn { min-height: 48px; }
 @media (max-width: 599px) {
-  .checkup-data { grid-template-columns: 1fr; gap: 12px; padding: 18px; }
+  .checkup-data { grid-template-columns: 1fr; gap: 12px; padding-top: 14px; }
   .checkup-data strong { font-size: 24px; }
   .checkup-findings article,.checkup-no-prices,.checkup-comparison,.checkup-news { padding: 18px; }
   .checkup-record-actions > span { flex-basis: 100%; }

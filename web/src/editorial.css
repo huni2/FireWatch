@@ -122,8 +122,8 @@
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto !important; } }
 
 /* 브랜드 행동·자산 연결·시장 근거의 색과 정보 위계를 분리한다. */
-:root { --fw-connection: #176e65; --fw-connection-bg: #eaf4f0; --fw-market: #2c527f; --fw-market-bg: #ecf1f8; }
-[data-theme=dark] { --fw-connection: #8ad5c6; --fw-connection-bg: #192e2c; --fw-market: #9bbfe9; --fw-market-bg: #1c2a3e; }
+:root { --fw-connection: #176e65; --fw-connection-bg: #eaf4f0; --fw-market: #2c527f; --fw-market-bg: #ecf1f8; --fw-accent: #B94D0B; --fw-accent-bg: #FBE8DC; --fw-hero-bg: linear-gradient(135deg, #A8470B 0%, #6B2A05 100%); --fw-hero-text: #FFFFFF; --fw-hero-text-soft: rgba(255, 255, 255, 0.78); }
+[data-theme=dark] { --fw-connection: #8ad5c6; --fw-connection-bg: #192e2c; --fw-market: #9bbfe9; --fw-market-bg: #1c2a3e; --fw-accent: #FF8A3D; --fw-accent-bg: #3A2416; --fw-hero-bg: linear-gradient(135deg, #2B1708 0%, #180C04 100%); --fw-hero-text: #FFB27A; --fw-hero-text-soft: rgba(255, 178, 122, 0.72); }
 .app-content h1,.app-content h2,.app-content h3 { text-wrap: balance; }
 .app-content strong,.app-content .ant-statistic-content,.portfolio-holding-value { font-variant-numeric: tabular-nums; }
 .section-kicker { color: var(--fw-connection); font-size: 12px; font-weight: 700; letter-spacing: .025em; }
