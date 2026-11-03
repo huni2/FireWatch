@@ -98,13 +98,8 @@ class PushService(
         }
 
         val title = "FireWatch 오늘의 브리핑"
-        val summary = briefingNotificationText(briefing.marketSummary)
-        val body = if (summary.length > NOTIFICATION_BODY_MAX_LENGTH) {
-            val end = NOTIFICATION_BODY_MAX_LENGTH - 1
-            // Kotlin indexes UTF-16 units; never split an emoji's surrogate pair.
-            val safeEnd = if (summary[end - 1].isHighSurrogate() && summary[end].isLowSurrogate()) end - 1 else end
-            summary.take(safeEnd).trimEnd() + "…"
-        } else summary
+        // 시장 요약을 잘라서 보여주면 어색하게 끊겨 보인다는 지적으로, 도착 알림만 보내고 내용은 앱에서 보게 한다.
+        val body = "오늘의 브리핑이 도착했어요! 지금 열어서 확인해보세요."
 
         var totalTokens = 0
         var totalSuccess = 0
