@@ -173,6 +173,7 @@ export function SettingsScreen() {
       <Link href="/community" className="py-3 text-primary">공지사항 · 문제 신고·의견 · 내 문의</Link>
       <Link href="/guide" className="py-3 text-primary">앱 도움말</Link>
       <Link href="/privacy" className="py-3 text-primary">개인정보처리방침</Link>
+      <Link href="/terms" className="py-3 text-primary">이용약관</Link>
       <Link href="/investment-info" className="py-3 text-primary">투자 정보 이용안내</Link>
     </ScrollView>
     <View style={{ padding: 20, paddingBottom: Math.max(20, insets.bottom), borderTopWidth: 1, borderTopColor: colors.border, backgroundColor: colors.surface }}>

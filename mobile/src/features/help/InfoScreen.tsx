@@ -3,7 +3,7 @@ import { Link } from 'expo-router'
 import { ScrollView, Text, View } from 'react-native'
 import { InfoDocument } from './InfoDocument'
 
-export function InfoScreen({ kind }: { kind: 'privacy' | 'investment' }) {
+export function InfoScreen({ kind }: { kind: 'privacy' | 'terms' | 'investment' }) {
   return <ScrollView className="flex-1 bg-canvas" contentContainerClassName="gap-6 p-5 pb-12">
     <InfoDocument kind={kind} />
     {kind === 'privacy' && <View className="gap-2 border-t border-line pt-5">

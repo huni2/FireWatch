@@ -1,17 +1,21 @@
 // 최초 동의 전에도 네트워크·기기 등록 없이 앱에서 읽을 수 있는 안내 전문이다.
 import { Text, View } from 'react-native'
 import policy from '../../../../shared/privacy-policy.json'
+import terms from '../../../../shared/terms-of-service.json'
 import { investmentNotice } from '../../../../shared/investmentNotice'
 
-export function InfoDocument({ kind }: { kind: 'privacy' | 'investment' }) {
-  if (kind === 'privacy') return <View className="gap-5">
-    <Text className="text-sm text-muted">시행일자: {policy.effectiveDate}</Text>
-    <Text className="text-base leading-7 text-ink">{policy.intro}</Text>
-    {policy.sections.map(section => <View key={section.title} className="gap-3">
-      <Text accessibilityRole="header" className="text-lg font-bold text-ink">{section.title}</Text>
-      {section.blocks.map((block, index) => <Text key={index} selectable className="text-base leading-7 text-ink">{block.kind === 'bullet' ? '• ' : ''}{block.text}</Text>)}
-    </View>)}
-  </View>
+export function InfoDocument({ kind }: { kind: 'privacy' | 'terms' | 'investment' }) {
+  if (kind === 'privacy' || kind === 'terms') {
+    const doc = kind === 'privacy' ? policy : terms
+    return <View className="gap-5">
+      <Text className="text-sm text-muted">시행일자: {doc.effectiveDate}</Text>
+      <Text className="text-base leading-7 text-ink">{doc.intro}</Text>
+      {doc.sections.map(section => <View key={section.title} className="gap-3">
+        <Text accessibilityRole="header" className="text-lg font-bold text-ink">{section.title}</Text>
+        {section.blocks.map((block, index) => <Text key={index} selectable className="text-base leading-7 text-ink">{block.kind === 'bullet' ? '• ' : ''}{block.text}</Text>)}
+      </View>)}
+    </View>
+  }
   return <View className="gap-5">
     <Text className="text-sm text-muted">안내 기준일: {investmentNotice.version}</Text>
     {[
