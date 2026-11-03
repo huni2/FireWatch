@@ -11,6 +11,7 @@
 
 ## 2026-11-03
 
+- **[APP] 1.0.19(versionCode 24) AAB 빌드 — 월 추가 투자금 자동 반영·공유 버튼 포함**: 프로덕션 승인 후 최신 AAB가 필요해 확인해보니, 1.0.18(versionCode 23)로 실제 제출·출시된 빌드 이후 두 기능(c295b77 WEB-41/APP-34 월 추가 투자금 자동 반영 UI, 2190a1d 공유 버튼)이 커밋됐지만 AAB로 빌드된 적이 없었음 — `docs/deployment/android-118-release-notes.txt`에 이 두 줄이 먼저 추가돼 있었던 건 다음 버전 준비용이었을 뿐, 실제 118 빌드엔 포함 안 됨. `npx tsc --noEmit`·`expo lint` 통과 확인 후 `app.json`·`package.json`·로컬 `android/app/build.gradle`을 24/1.0.19로 올리고 `docs/deployment/android-119-release-notes.txt` 신규 작성. C드라이브 여유 3.6G뿐이라 기존 문서의 `GRADLE_USER_HOME`/`TEMP`/`TMP`를 E드라이브로 돌리는 우회법 적용해 `gradlew bundleRelease` 성공(6분56초). `jarsigner -verify`로 FireWatch release 키 서명 확인(debug 키 아님). AAB는 `mobile/android/app/build/outputs/bundle/release/app-release.aab`에 로컬 생성, 저장소엔 올리지 않음 — Play Console 업로드는 사용자가 직접.
 - **[BE] 오늘의 브리핑 푸시 본문을 시장 요약 일부 대신 도착 안내 고정 문구로 교체**: 사용자가 "알림 보면 내용이 그냥 짤려서 나온다"고 지적 — 기존엔 `briefing.marketSummary`를 마크다운 제거(`briefingNotificationText`) 후 200자로 잘라 "…"를 붙인 텍스트를 바로 알림 본문에 넣었는데, 긴 요약이 중간에 뚝 끊겨 보였음. "오늘의 브리핑이 도착했어요! 지금 열어서 확인해보세요." 고정 문구로 교체(기존 formal "~습니다"체 대신 웹/앱 다른 화면과 통일된 "해요"체로 더 사람냄새나게). 이 변경으로 완전히 쓸 곳이 없어진 마크다운→평문 변환 유틸 `BriefingText.kt`(`briefingNotificationText`)는 파일 자체를 삭제하고, 옛 자르기·이모지 서로게이트 경계 로직을 검증하던 테스트 2개를 고정 문구 검증 테스트 1개로 정리. `PushServiceTest` 12개 전체 통과·`compileKotlin`/`compileTestKotlin` 성공. Render 재배포 필요(아직 배포 안 함), 웹/모바일 코드는 변경 없음.
 
 ## 2026-10-29
