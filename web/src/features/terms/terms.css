@@ -1,0 +1,11 @@
+/* 섹션이 많은 약관류 페이지의 훑어보기 목차 — privacy.css와 동일한 패턴. */
+.terms-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; align-items: start; }
+.terms-toc { display: grid; gap: 4px; position: sticky; top: 128px; }
+.terms-toc a { display: flex; align-items: center; min-height: 40px; padding: 8px 12px; border-radius: 10px; color: var(--ant-color-text-secondary); font-size: 13px; line-height: 1.4; text-decoration: none; }
+.terms-toc a:hover,.terms-toc a:focus-visible { color: var(--ant-color-primary); background: color-mix(in srgb, var(--ant-color-primary) 8%, var(--ant-color-bg-container)); outline: none; }
+.terms-section { scroll-margin-top: 128px; }
+@media(max-width:800px) {
+  .terms-layout { grid-template-columns: 1fr; gap: 16px; }
+  .terms-toc { position: static; display: flex; flex-wrap: wrap; gap: 6px; }
+  .terms-toc a { font-size: 12px; padding: 6px 10px; min-height: 36px; }
+}

@@ -124,6 +124,8 @@ export function AppShell({ darkMode, onToggleDarkMode }: AppShellProps) {
             <Link to="/investment-info">투자 정보 이용안내</Link>
             <Link to="/open-source">오픈소스 고지</Link>
             <Link to="/privacy">개인정보처리방침</Link>
+            <Link to="/terms">이용약관</Link>
+            <Link to="/cookies">쿠키 정책</Link>
           </nav></details>
         </div>
         <div className="site-footer-meta"><span>시장 자료 · 포트폴리오 · 가상투자 연습</span><span>가상투자 게임의 뉴스와 가격은 가상 자료입니다.</span></div>

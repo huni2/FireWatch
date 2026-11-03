@@ -17,6 +17,8 @@ const NewsPage = lazy(() => import('./features/news/NewsPage').then((m) => ({ de
 const GamePage = lazy(() => import('./features/game/GamePage').then((m) => ({ default: m.GamePage })))
 const HelpPage = lazy(() => import('./features/help/HelpPage').then((m) => ({ default: m.HelpPage })))
 const PrivacyPage = lazy(() => import('./features/privacy/PrivacyPage').then((m) => ({ default: m.PrivacyPage })))
+const TermsPage = lazy(() => import('./features/terms/TermsPage').then((m) => ({ default: m.TermsPage })))
+const CookiesPage = lazy(() => import('./features/cookies/CookiesPage').then((m) => ({ default: m.CookiesPage })))
 const OpenSourcePage = lazy(() => import('./features/opensource/OpenSourcePage').then(m => ({ default: m.OpenSourcePage })))
 const PortfolioPage = lazy(() => import('./features/portfolio/PortfolioPage').then(m => ({ default: m.PortfolioPage })))
 const InvestmentStylePage = lazy(() => import('./features/investment-style/InvestmentStylePage').then(m => ({ default: m.InvestmentStylePage })))
@@ -119,6 +121,22 @@ export default function App() {
                 element={
                   <Suspense fallback={<Skeleton active />}>
                     <PrivacyPage />
+                  </Suspense>
+                }
+              />
+              <Route
+                path="terms"
+                element={
+                  <Suspense fallback={<Skeleton active />}>
+                    <TermsPage />
+                  </Suspense>
+                }
+              />
+              <Route
+                path="cookies"
+                element={
+                  <Suspense fallback={<Skeleton active />}>
+                    <CookiesPage />
                   </Suspense>
                 }
               />
