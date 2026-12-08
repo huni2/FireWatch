@@ -2,13 +2,16 @@ import { AppDrawer as Drawer } from '../../components/AppDrawer'
 import { articleText } from '../../../../shared/article-text'
 import { useEffect, useId, useRef, useState } from 'react'
 import { Alert, Button, Card, Empty, Grid, Modal, Segmented, Space, Typography } from 'antd'
+import { LinkOutlined } from '@ant-design/icons'
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
-import { catalogVerifiedAt, companies, companySector, findCompany, isRecommended, qualifiedRecommendations, portfolioContext, searchCompanies, sectors, type RecommendationReport } from '../../../../shared/discovery'
+import { catalogVerifiedAt, companies, companySector, findCompany, isRecommended, qualifiedRecommendations, portfolioContext, searchCompanies, sectors, type RecommendationDetail, type RecommendationReport } from '../../../../shared/discovery'
 import type { Portfolio } from '../../../../shared/investing'
 import { searchStocks, type StockSearchResult } from '../../lib/api'
 import { StockSearchInput } from '../stocks/components/StockSearchInput'
 import { CatalogExplorer } from './CatalogExplorer'
 import { CompanyDetail } from './CompanyDetail'
+import { CompanyAvatar } from '../../components/CompanyAvatar'
+import { FirewatchIcon } from '../../components/FirewatchIcon'
 import './discovery.css'
 
 export function CompanyDiscovery({ briefing, portfolio, loading = false, shortTerm = false }: { briefing?: RecommendationReport | null; portfolio?: Portfolio | null; loading?: boolean; shortTerm?: boolean }) {
@@ -52,6 +55,40 @@ export function CompanyDiscovery({ briefing, portfolio, loading = false, shortTe
     } catch (e) { if (id === generation.current) setLookupError(e instanceof Error ? e.message : '회사를 찾지 못했습니다.') }
     finally { if (id === generation.current) setLookup('') }
   }
+  // 이유·위험·근거 기사를 각각 <details>로 쌓지 않고 한 카드 안에서 아이콘 한 줄씩으로 — 2026-12-08 리디자인.
+  function renderPickCard(pick: RecommendationDetail) {
+    const evidence = pick.sourceNewsLinks
+      .filter(link => /^https?:\/\//i.test(link))
+      .map(link => briefing?.news.find(n => n.link === link))
+      .filter((n): n is NonNullable<typeof n> => n != null)
+    return (
+      <Card key={pick.stockName} className="company-card">
+        <div className="candidate-head">
+          <CompanyAvatar name={pick.stockName} size={38} />
+          <div className="candidate-head-mid">
+            <Typography.Title level={4}>{pick.stockName}</Typography.Title>
+            <span className="candidate-source"><FirewatchIcon name="selected" size={11} />오늘 AI 주목</span>
+          </div>
+          <Button type="text" loading={lookup === pick.stockName} onClick={() => void open(pick.stockName)}>살펴보기 →</Button>
+        </div>
+        <div className="candidate-reason-row">
+          <FirewatchIcon name="briefing" size={15} />
+          <p className="candidate-reason">{pick.reason}</p>
+        </div>
+        {portfolio && findCompany(pick.stockName) && <div className="candidate-connection"><strong>내 보유와 연결</strong><p>{portfolioContext(findCompany(pick.stockName)!, portfolio)}</p><Link to="/">내 비중 점검 →</Link></div>}
+        <div className="candidate-risk">
+          <FirewatchIcon name="warning" size={15} monochrome />
+          <p>{pick.risk}</p>
+        </div>
+        {evidence.length > 0 && (
+          <div className="candidate-evidence">
+            {evidence.map(n => <a key={n.link} className="evidence-chip" href={n.link} target="_blank" rel="noopener noreferrer"><LinkOutlined />
+              <span>{articleText(n.title)}</span></a>)}
+          </div>
+        )}
+      </Card>
+    )
+  }
   const detail = selected && <CompanyDetail key={selected.symbol} target={selected} briefing={briefing} portfolio={portfolio} />
   return <div className="discovery-page">
     <header className="compact-intro discovery-intro"><Typography.Title level={2}>{shortTerm ? '단기 관찰 후보' : '기업 찾기'}</Typography.Title>{shortTerm && <p>장전 자료로 살펴보는 후보예요. 실시간 매매 신호는 제공하지 않아요.</p>}</header>
@@ -60,7 +97,7 @@ export function CompanyDiscovery({ briefing, portfolio, loading = false, shortTe
     {lookupError && <Alert type="error" message={lookupError} />}
     <div className={`discovery-layout ${selected ? 'has-detail' : ''}`}><div className="discovery-results">
       {view === 'etfs' ? <CatalogExplorer query={query} onSelect={(symbol, name) => select({ symbol, name, exchange: null })} /> : view === 'picks' ? <section aria-label="개별 종목 추천" data-tour="candidate-recommendations"><Typography.Title level={4}>{shortTerm ? '관찰할 후보' : '근거가 확인된 후보'}{loading && !briefing ? ' · 확인 중' : ` · ${picks.length}개`}</Typography.Title>
-        {loading && !picks.length ? <p>추천 자료를 확인 중입니다. 회사 검색과 분야 탐색은 이용할 수 있어요.</p> : picks.length ? <div className={`company-grid ${picks.length === 1 ? 'single-pick' : ''}`}>{picks.map(pick => <Card key={pick.stockName} className="company-card"><span className="candidate-source">AI 해석 · {briefing?.briefingDate}</span><div className="candidate-heading"><Typography.Title level={4}>{pick.stockName}</Typography.Title><Button type="text" loading={lookup === pick.stockName} onClick={() => void open(pick.stockName)}>기업 살펴보기 →</Button></div><p className="candidate-reason">{pick.reason}</p>{portfolio && findCompany(pick.stockName) && <div className="candidate-connection"><strong>내 보유와 연결</strong><p>{portfolioContext(findCompany(pick.stockName)!, portfolio)}</p><Link to="/">내 비중 점검 →</Link></div>}<details className="recommendation-risk"><summary>확인할 위험</summary><p>{pick.risk}</p></details><details className="recommendation-evidence"><summary>근거 기사 확인</summary><ul>{pick.sourceNewsLinks.filter(link => /^https?:\/\//i.test(link)).map(link => briefing?.news.find(n => n.link === link)).filter(n => n != null).map(n => <li key={n.link}><a href={n.link} target="_blank" rel="noopener noreferrer">{articleText(n.title)}</a></li>)}</ul></details></Card>)}</div> : <Alert type="info" message="근거가 확인된 추천을 기다리고 있어요." description="분야별 기업 또는 회사 이름 검색으로 탐색을 계속할 수 있습니다." />}
+        {loading && !picks.length ? <p>추천 자료를 확인 중입니다. 회사 검색과 분야 탐색은 이용할 수 있어요.</p> : picks.length ? <div className={`company-grid ${picks.length === 1 ? 'single-pick' : ''}`}>{picks.map(renderPickCard)}</div> : <Alert type="info" message="근거가 확인된 추천을 기다리고 있어요." description="분야별 기업 또는 회사 이름 검색으로 탐색을 계속할 수 있습니다." />}
       </section> : <section aria-label="분야별 기업 목록"><div className="sector-chips" aria-label="투자 분야 탐색"><Button aria-pressed={sectorId === 'all'} type={sectorId === 'all' ? 'primary' : 'default'} onClick={() => setSectorId('all')}>전체 분야</Button>{sectors.map(s => <Button key={s.id} aria-pressed={sectorId === s.id} type={sectorId === s.id ? 'primary' : 'default'} onClick={() => setSectorId(s.id)}>{s.name}</Button>)}</div><div className="discovery-filter-summary"><span>{region === 'all' ? '모든 국가' : region === 'KR' ? '한국' : '미국'}</span><Button aria-expanded={filtersOpen} aria-controls="company-country-filters" onClick={() => setFiltersOpen(!filtersOpen)}>필터{region !== 'all' ? ' · 1' : ''}</Button></div><div id="company-country-filters" hidden={!filtersOpen} className="discovery-filters"><Segmented aria-label="기업 국가" value={region} onChange={v => setRegion(String(v))} options={[{ label: '전체', value: 'all' }, { label: '한국', value: 'KR' }, { label: '미국', value: 'US' }]} /><Button onClick={() => { setSectorId('all'); setQuery(''); setRegion('all') }}>필터 초기화</Button></div>
         {sector && <details className="sector-notes"><summary>{sector.name} · 확인할 것</summary><p>{sector.description}</p><ul>{sector.checks.map(c => <li key={c}>{c}</li>)}</ul><Link to={`/news?q=${encodeURIComponent(sector.keywords[0])}`}>분야 뉴스 보기 →</Link></details>}
         <Typography.Title level={4}>분야별 기업 · {visible.length}개</Typography.Title>{visible.length ? <div className="company-list">{visible.map(company => <button type="button" className="company-row" key={company.symbol} aria-label={`${company.name} 기업 살펴보기`} aria-pressed={selected?.symbol === company.symbol} onClick={() => void open(company.name)}><span><strong>{company.name}</strong><small>{companySector(company).name} · {company.region === 'KR' ? '한국' : '미국'}{isRecommended(company, briefing) ? ' · 추천 근거 있음' : ''}{portfolio?.holdings.some(h => h.holding.symbol === company.symbol) ? ' · 보유 중' : ''}</small></span><span aria-hidden="true">상세 →</span></button>)}</div> : <Empty description="시작 목록에 해당 기업이 없습니다. 위 회사 검색에서 전체 종목을 찾아보세요." />}

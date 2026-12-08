@@ -14,10 +14,24 @@
 .discovery-intro.compact-intro { background: transparent; }
 .recommendation-risk { width: 100%; padding: 12px 14px; margin-bottom: 12px; border-left: 3px solid var(--ant-color-primary); background: color-mix(in srgb, var(--ant-color-primary) 7%, var(--ant-color-bg-container)); border-radius: 8px; color: var(--ant-color-text); font-size: 14px; line-height: 1.7; }
 .recommendation-risk p { margin: 4px 0 0; }
-.recommendation-evidence { width: 100%; margin-bottom: 16px; font-size: 14px; line-height: 1.7; }
-.recommendation-evidence summary { cursor: pointer; min-height: 40px; display: list-item; }
-.recommendation-evidence ul { margin: 8px 0; padding-left: 20px; }
-.recommendation-evidence a { overflow-wrap: anywhere; }
+
+/* ---- 추천 카드 리디자인(2026-12-08) — <details> 누적 대신 아이콘 한 줄씩 ---- */
+.candidate-head { display: flex; align-items: center; gap: 12px; width: 100%; margin-bottom: 4px; }
+.candidate-head-mid { flex: 1; min-width: 0; }
+.candidate-head-mid h4 { margin: 0 0 2px !important; }
+.candidate-source { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; color: var(--ant-color-primary); }
+.candidate-reason-row { display: flex; gap: 8px; width: 100%; }
+.candidate-reason-row .firewatch-icon { color: var(--ant-color-primary); flex-shrink: 0; margin-top: 2px; }
+/* 감사로그 4색(WARNING 포함, llm-wiki/design.md §1)과 겹치지 않는 별도 톤 — 브리핑 콘텐츠 색은 섞지 않는다. */
+:root { --candidate-risk-fg: #9A6B00; --candidate-risk-bg: #FBF3E0; }
+:root[data-theme="dark"] { --candidate-risk-fg: #D9A441; --candidate-risk-bg: #332A14; }
+.candidate-risk { display: flex; gap: 8px; width: 100%; padding: 10px 12px; margin-bottom: 12px; background: var(--candidate-risk-bg); border-radius: 8px; font-size: 13px; line-height: 1.6; }
+.candidate-risk .firewatch-icon { color: var(--candidate-risk-fg); flex-shrink: 0; margin-top: 1px; }
+.candidate-risk p { margin: 0; }
+.candidate-evidence { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
+.evidence-chip { display: inline-flex; align-items: center; gap: 5px; max-width: 100%; font-size: 11.5px; font-weight: 600; color: var(--ant-color-text-secondary); border: 1px solid var(--ant-color-border-secondary); border-radius: 999px; padding: 5px 10px; min-height: 28px; }
+.evidence-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.evidence-chip:hover { border-color: var(--ant-color-primary); color: var(--ant-color-primary); }
 .discovery-page { display: grid; gap: 20px; }
 .discovery-search { display: grid; grid-template-columns: minmax(0,680px) max-content; align-items: end; gap: 20px; }
 .discovery-search-field { display: grid; gap: 8px; min-width: 0; }
@@ -42,25 +56,19 @@
 .sector-notes { margin-top: 16px; line-height: 1.8; }
 @media(min-width:992px) { .discovery-layout.has-detail { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }.company-detail-pane { position: sticky; top: 130px; max-height: calc(100vh - 150px); overflow-y: auto; }.has-detail .company-grid { grid-template-columns: minmax(0,1fr); } }
 @media(min-width:1200px) { .discovery-layout.has-detail { grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); } }
-.recommendation-context { padding: 14px 16px; margin-bottom: 16px; border-radius: 12px; background: var(--ant-color-fill-quaternary); border: 1px solid var(--ant-color-border-secondary); line-height: 1.7; }
-.recommendation-context strong { font-size: 13px; color: var(--ant-color-text-secondary); }.recommendation-context p { margin: 6px 0; }.recommendation-context a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ant-color-primary); font-weight: 600; }
 .discovery-intro { background: transparent; }.company-card .ant-card-body > p { max-width: 75ch; }
 .discovery-data-status { padding: 8px 12px; font-size: 13px; }
 .discovery-data-status > div { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
 .discovery-data-status summary { cursor: pointer; min-height: 28px; padding: 4px 0; }
-.candidate-heading { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; flex-wrap: wrap; }
-.candidate-heading h4 { margin: 12px 0; }
 .company-card .ant-card-body { padding: 18px; gap: 8px; }
-.company-card .recommendation-context { padding: 10px 12px; margin-bottom: 4px; }
-.company-card .recommendation-context p,.company-card .recommendation-risk p { margin-bottom: 0; }
 .company-card .candidate-reason { margin: 0 0 4px; line-height: 1.7; }
-@media(max-width:599px) { .discovery-search { gap: 8px; }.discovery-page { gap: 12px; }.discovery-data-status { gap: 6px; }.company-card .ant-card-body { padding: 16px; }.candidate-heading h4 { margin: 6px 0; }.candidate-heading .ant-btn { font-size: 13px; } }
+@media(max-width:599px) { .discovery-search { gap: 8px; }.discovery-page { gap: 12px; }.discovery-data-status { gap: 6px; }.company-card .ant-card-body { padding: 16px; }.candidate-head-mid h4 { margin: 6px 0 !important; }.candidate-head .ant-btn { font-size: 13px; } }
 
 .discovery-filters { display: flex; flex-wrap: wrap; }
 .catalog-filters { display: flex; flex-wrap: wrap; }
 .company-list { gap: 0; }
 .company-row { border-width: 0 0 1px; border-radius: 0; }
-.recommendation-context,.recommendation-risk { border-left: 0; background: transparent; border-radius: 0; padding: 8px 0; }
+.recommendation-risk { border-left: 0; background: transparent; border-radius: 0; padding: 8px 0; }
 .company-detail-pane .discovery-toolbar { position: sticky; top: -20px; z-index: 1; background: var(--ant-color-bg-container); padding-block: 8px; }
 
 .candidate-connection { width: 100%; padding-block: 8px; font-size: 14px; line-height: 1.6; }

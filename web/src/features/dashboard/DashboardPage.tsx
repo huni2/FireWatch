@@ -56,7 +56,7 @@ export function DashboardPage() {
         />
       )}
 
-      <BriefingSummaryCard briefing={latest.data} loading={latest.loading} />
+      <BriefingSummaryCard briefing={latest.data} loading={latest.loading} history={history.data} />
 
       {/* 신문 1면형 재설계(2026-10-05, 2026-10-04 리뷰 "박스가 세로로 나열된 느낌" 지적 후속) —
           메인 기사(브리핑) 아래로 나머지 섹션이 지면처럼 2단으로 흐른다. 핫이슈 섹션은 관심
