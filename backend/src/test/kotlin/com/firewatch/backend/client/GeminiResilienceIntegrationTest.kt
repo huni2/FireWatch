@@ -43,7 +43,7 @@ class GeminiResilienceIntegrationTest {
             exchange.responseBody.use { it.write(bytes) }
         }
         server.start()
-        try { return run(GeminiClient("http://127.0.0.1:${server.address.port}/v1beta", "local-test-key", "gemini-3.6-flash", budget), paths) }
+        try { return run(GeminiClient("http://127.0.0.1:${server.address.port}/v1beta", "local-test-key", "gemini-4-hydrogen", budget), paths) }
         finally { server.stop(0) }
     }
 
@@ -52,9 +52,9 @@ class GeminiResilienceIntegrationTest {
     @Test fun `503은 무료 보조모델로 전환하고 성공한 결과와 모델을 반환한다`() {
         withServer(listOf(503, 200)) { client, paths ->
             val result = fetch(client)
-            assertEquals("gemini-3.5-flash-lite", result.modelUsed)
+            assertEquals("gemini-4-hydrogen", result.modelUsed)
             assertEquals("검증된 시장 요약", result.marketSummary)
-            assertEquals(listOf("/v1beta/models/gemini-3.6-flash:generateContent", "/v1beta/models/gemini-3.5-flash-lite:generateContent"), paths)
+            assertEquals(listOf("/v1beta/models/gemini-4-hydrogen:generateContent", "/v1beta/models/gemini-4-hydrogen:generateContent"), paths)
             assertEquals(2, jdbc.queryForObject("SELECT request_count FROM gemini_daily_usage", Int::class.java))
         }
     }
@@ -96,8 +96,8 @@ class GeminiResilienceIntegrationTest {
         val day = Instant.now().atZone(java.time.ZoneId.of("Asia/Seoul")).toLocalDate()
         jdbc.update("INSERT INTO collection_circuits (id,failure_count) VALUES (?,2)", "briefing:$day")
         withServer(listOf(200)) { client, paths ->
-            assertEquals("gemini-3.5-flash-lite", fetch(client).modelUsed)
-            assertEquals(listOf("/v1beta/models/gemini-3.5-flash-lite:generateContent"), paths)
+            assertEquals("gemini-4-hydrogen", fetch(client).modelUsed)
+            assertEquals(listOf("/v1beta/models/gemini-4-hydrogen:generateContent"), paths)
             assertNull(budget.reserve())
         }
     }

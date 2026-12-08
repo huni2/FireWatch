@@ -9,7 +9,7 @@ import kotlin.test.assertEquals
 
 class GeminiModelRoutingTest {
     @Test
-    fun `기존 3_5 환경변수는 3_6을 호출하고 명시적인 다른 모델 설정은 유지한다`() {
+    fun `지원 중단된 3_5·3_6 환경변수는 무료 등급 모델을 호출하고 명시적인 다른 모델 설정은 유지한다`() {
         val path = AtomicReference<String>()
         val server = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0)
         server.createContext("/") { exchange ->
@@ -22,7 +22,7 @@ class GeminiModelRoutingTest {
         }
         server.start()
         try {
-            listOf("gemini-3.5-flash" to "gemini-3.6-flash", "gemini-3.6-flash" to "gemini-3.6-flash", "configured-model" to "configured-model").forEach { (configured, expected) ->
+            listOf("gemini-3.5-flash" to "gemini-4-hydrogen", "gemini-3.6-flash" to "gemini-4-hydrogen", "gemini-3.5-flash-lite" to "gemini-4-hydrogen", "configured-model" to "configured-model").forEach { (configured, expected) ->
                 val client = GeminiClient("http://127.0.0.1:${server.address.port}/v1beta", "local-test-key", configured)
                 val result = client.fetchMarketBriefing(null, null, null, null, null, null, null, null, null, null, null, null, emptyList())
                 assertEquals("/v1beta/models/$expected:generateContent", path.get())

@@ -56,8 +56,9 @@ class GeminiClient(
     @Value("\${firewatch.gemini.model}") model: String,
     private val budget: GeminiCallBudget? = null,
 ) {
-    // 기존 Render 환경변수가 남아 있어도 지원 중단된 별칭 대신 공식 대체 모델을 직접 호출한다.
-    private val model = if (model == "gemini-3.5-flash") "gemini-3.6-flash" else model
+    // 2026-12-03 Gemini 4 세대 출시로 3.5/3.6 계열 전부가 유료 전용으로 전환돼(무료 키 호출 시 항상 400)
+    // 기존 Render 환경변수가 그 값들 중 하나로 남아 있어도 현재 무료 등급인 대체 모델을 직접 호출한다.
+    private val model = if (model in setOf("gemini-3.5-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite")) "gemini-4-hydrogen" else model
     // Boot 4에서 WebClient.Builder 오토컨피그 빈이 기본 제공되지 않아(webflux 스타터만으로는 부족) 직접 생성한다.
     private val webClient = WebClient.builder().baseUrl(baseUrl).build()
 
@@ -118,7 +119,7 @@ class GeminiClient(
 
     companion object {
         private const val TIMEOUT_SECONDS = 35L
-        private const val FALLBACK_MODEL = "gemini-3.5-flash-lite"
+        private const val FALLBACK_MODEL = "gemini-4-hydrogen"
         private val STOCK_LINE_REGEX = Regex("""^추천\s*종목\s*[:：]\s*(.+)$""", RegexOption.MULTILINE)
         private val KEYWORD_LINE_REGEX = Regex("""^핵심\s*키워드\s*[:：]\s*(.+)$""", RegexOption.MULTILINE)
         private val DETAIL_LINE_REGEX = Regex("""^종목근거\s*[:：]\s*(\[.*\])\s*$""", RegexOption.MULTILINE)
