@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "W=\"$CLAUDE_PROJECT_DIR/llm-wiki\"; [ -d \"$W\" ] || exit 0; D=$(grep -m1 '^## [0-9]' \"$W/log.md\" 2>/dev/null); R=$(awk '/^## [0-9]/{c++} c==1{print} c==2{exit}' \"$W/log.md\" 2>/dev/null | grep '^- \\*\\*' | sed -E 's/^- \\*\\*([^*]+)\\*\\*.*/- \\1/'); O=$(awk '/^### (BE|WEB|APP)-/{print}' \"$W/Next-Tasks.md\" 2>/dev/null | sed -E 's/^### /- /'); [ -z \"$O\" ] && O=\"- (열린 과제를 찾지 못했습니다 — llm-wiki/Next-Tasks.md의 제목이 '### BE-N.' / '### WEB-N.' / '### APP-N.' 형식인지 확인하세요)\"; printf '최근 작업 로그(%s):\\n%s\\n\\n열린 과제:\\n%s' \"$D\" \"$R\" \"$O\" | node -e 'let s=require(\"fs\").readFileSync(0,\"utf8\");process.stdout.write(JSON.stringify({hookSpecificOutput:{hookEventName:\"SessionStart\",additionalContext:\"[FireWatch 위키 기억 — 상세 정본은 llm-wiki/ 참조]\\n\\n\"+s}}))'",
+            "command": "GITDIR=$(git -C \"$CLAUDE_PROJECT_DIR\" rev-parse --absolute-git-dir 2>/dev/null); [ -n \"$GITDIR\" ] && date +%s > \"$GITDIR/claude-session-start\" 2>/dev/null; W=\"$CLAUDE_PROJECT_DIR/llm-wiki\"; [ -d \"$W\" ] || exit 0; D=$(grep -m1 '^## [0-9]' \"$W/log.md\" 2>/dev/null); R=$(awk '/^## [0-9]/{c++} c==1{print} c==2{exit}' \"$W/log.md\" 2>/dev/null | grep '^- \\*\\*' | sed -E 's/^- \\*\\*([^*]+)\\*\\*.*/- \\1/'); O=$(awk '/^### (BE|WEB|APP)-/{print}' \"$W/Next-Tasks.md\" 2>/dev/null | sed -E 's/^### /- /'); [ -z \"$O\" ] && O=\"- (열린 과제를 찾지 못했습니다 — llm-wiki/Next-Tasks.md의 제목이 '### BE-N.' / '### WEB-N.' / '### APP-N.' 형식인지 확인하세요)\"; printf '최근 작업 로그(%s):\\n%s\\n\\n열린 과제:\\n%s' \"$D\" \"$R\" \"$O\" | node -e 'let s=require(\"fs\").readFileSync(0,\"utf8\");process.stdout.write(JSON.stringify({hookSpecificOutput:{hookEventName:\"SessionStart\",additionalContext:\"[FireWatch 위키 기억 — 상세 정본은 llm-wiki/ 참조]\\n\\n\"+s}}))'",
             "timeout": 10,
             "statusMessage": "위키 기억 불러오는 중..."
           }
@@ -17,7 +17,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "cd \"$CLAUDE_PROJECT_DIR\" || exit 0; [ -f llm-wiki/log.md ] || exit 0; git rev-parse --is-inside-work-tree >/dev/null 2>&1 || exit 0; [ -z \"$(git status --porcelain -- . ':(exclude)llm-wiki' 2>/dev/null)\" ] && exit 0; grep -q \"^## $(date +%F)\" llm-wiki/log.md && exit 0; echo \"코드 변경이 있는데 llm-wiki/log.md에 오늘(## $(date +%F)) 기록이 없습니다. 이번 세션 작업을 log.md에 기록하세요.\"; exit 2",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" || exit 0; [ -f llm-wiki/log.md ] || exit 0; git rev-parse --is-inside-work-tree >/dev/null 2>&1 || exit 0; GITDIR=$(git rev-parse --absolute-git-dir 2>/dev/null); MARKER=\"$GITDIR/claude-session-start\"; if [ -f \"$MARKER\" ]; then SESSION_CHANGED=$(git status --porcelain -z -- . ':(exclude)llm-wiki' 2>/dev/null | sed -z -E 's/^.{3}//' | xargs -0 -I{} find \"{}\" -newer \"$MARKER\" 2>/dev/null); else SESSION_CHANGED=$(git status --porcelain -z -- . ':(exclude)llm-wiki' 2>/dev/null | sed -z -E 's/^.{3}//' | xargs -0 -I{} echo \"{}\" 2>/dev/null); fi; [ -z \"$SESSION_CHANGED\" ] && exit 0; grep -q \"^## $(date +%F)\" llm-wiki/log.md && exit 0; echo \"이번 세션에서 변경한 파일이 있는데 llm-wiki/log.md에 오늘(## $(date +%F)) 기록이 없습니다. 이번 세션 작업을 log.md에 기록하세요.\"; exit 2",
             "asyncRewake": true,
             "timeout": 15,
             "rewakeSummary": "위키 기록 누락 확인"
