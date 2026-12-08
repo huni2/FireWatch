@@ -1,6 +1,8 @@
 import { AppSheet, AppSheetScrollView } from '@/components/AppSheet'
 import { ChoiceTabs } from '@/components/ChoiceTabs'
 import { ActionButton } from '@/components/ActionButton'
+import { CompanyAvatar } from '@/components/CompanyAvatar'
+import { FirewatchIcon } from '@/components/FirewatchIcon'
 import { useTheme } from '@/lib/theme'
 import { useSettings } from '../settings/hooks/useSettings'
 import { useRef, useState } from 'react'
@@ -64,7 +66,30 @@ export function CompanyDiscovery({ briefing, portfolio, loading = false, onOpenS
     <Text className="text-lg font-bold text-ink">근거가 확인된 후보</Text>
     {loading && !picks.length ? <Text className="text-muted">브리핑 추천 자료를 불러오는 중이에요. 분야와 기업은 먼저 탐색할 수 있어요.</Text> : picks.length ? picks.map(pick => {
       const company = findCompany(pick.stockName)
-      return <View key={pick.stockName} className="gap-3 border-b border-line py-4"><Text style={{ color: colors.info }} className="text-xs">AI 해석 · {briefing?.briefingDate}</Text><Text className="text-lg font-bold text-ink">{company?.name ?? pick.stockName}</Text><Text className="text-ink">{pick.reason}</Text><Text className="text-muted">확인할 위험 · {pick.risk}</Text><Pressable accessibilityRole="button" onPress={() => company ? (onOpenStock ? onOpenStock(company.symbol) : setSelected(company)) : onSearchStock?.(pick.stockName)} className="min-h-12 justify-center rounded-xl bg-canvas p-3"><Text className="text-primary">{company ? '기업과 근거 살펴보기' : '종목명으로 확인'}</Text></Pressable></View>
+      const displayName = company?.name ?? pick.stockName
+      return (
+        <View key={pick.stockName} className="gap-3 border-b border-line py-4">
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+            <CompanyAvatar name={displayName} size={36} />
+            <View style={{ flex: 1 }}>
+              <Text className="text-lg font-bold text-ink">{displayName}</Text>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+                <FirewatchIcon name="selected" size={11} color={colors.primary} />
+                <Text style={{ color: colors.primary, fontSize: 11, fontWeight: '700' }}>오늘 AI 주목</Text>
+              </View>
+            </View>
+          </View>
+          <View style={{ flexDirection: 'row', gap: 8 }}>
+            <FirewatchIcon name="briefing" size={15} color={colors.primary} />
+            <Text className="flex-1 text-ink">{pick.reason}</Text>
+          </View>
+          <View style={{ flexDirection: 'row', gap: 8, backgroundColor: colors.riskSoft, borderRadius: 10, padding: 12 }}>
+            <FirewatchIcon name="warning" size={15} color={colors.risk} />
+            <Text style={{ flex: 1, color: colors.text, fontSize: 13 }}>{pick.risk}</Text>
+          </View>
+          <Pressable accessibilityRole="button" onPress={() => company ? (onOpenStock ? onOpenStock(company.symbol) : setSelected(company)) : onSearchStock?.(pick.stockName)} className="min-h-12 justify-center rounded-xl bg-canvas p-3"><Text className="text-primary">{company ? '기업과 근거 살펴보기' : '종목명으로 확인'}</Text></Pressable>
+        </View>
+      )
     }) : <View className="rounded-xl border border-line bg-surface p-4"><Text className="text-ink">종목별 근거가 확인된 추천을 기다리고 있어요.</Text><Text className="mt-2 text-muted">기업 탐색은 계속할 수 있어요. 근거가 없는 과거 추천은 이 목록에 포함하지 않습니다.</Text></View>}
     </>}
     {view === 'companies' && <>
@@ -86,7 +111,23 @@ export function CompanyDiscovery({ briefing, portfolio, loading = false, onOpenS
     <AppSheet open={!!selected} title={selected?.name ?? '기업 상세'} close={() => setSelected(null)} disabled={saving}>{selected && <AppSheetScrollView >
         <Text className="text-muted">{companySector(selected).name}</Text><Text className="text-ink">{selected.description}</Text><Pressable accessibilityRole="link" onPress={() => openLink(selected.source)}><Text className="text-primary">공식 기업 자료 ↗</Text></Pressable><Text className="text-xs text-muted">기업 정보 확인 {selected.verifiedAt ?? companyDefaultVerifiedAt} · 가격 기준 시각과 달라요.</Text>
         <Text className="text-lg font-bold text-ink">개별 종목 추천 근거</Text>
-        {isRecommended(selected, briefing) && detail ? <View className="gap-3"><Text style={{ color: colors.info }} className="text-xs">AI 해석 · 자료 기준 {briefing?.briefingDate}</Text><Text className="text-ink">{detail.reason}</Text><Text className="text-muted">확인할 위험 · {detail.risk}</Text>{!detail.sourceNewsLinks.length && <Text className="text-xs text-muted">직접 연결된 근거 기사 없이 제공된 시장 자료에 대한 AI 해석입니다.</Text>}</View> : <Text className="text-muted">현재 근거가 확인된 추천 후보가 아닙니다. 기업과 뉴스를 탐색할 수 있습니다.</Text>}
+        {isRecommended(selected, briefing) && detail ? (
+          <View className="gap-3">
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+              <FirewatchIcon name="selected" size={11} color={colors.primary} />
+              <Text style={{ color: colors.primary, fontSize: 11, fontWeight: '700' }}>AI 해석 · 자료 기준 {briefing?.briefingDate}</Text>
+            </View>
+            <View style={{ flexDirection: 'row', gap: 8 }}>
+              <FirewatchIcon name="briefing" size={15} color={colors.primary} />
+              <Text className="flex-1 text-ink">{detail.reason}</Text>
+            </View>
+            <View style={{ flexDirection: 'row', gap: 8, backgroundColor: colors.riskSoft, borderRadius: 10, padding: 12 }}>
+              <FirewatchIcon name="warning" size={15} color={colors.risk} />
+              <Text style={{ flex: 1, color: colors.text, fontSize: 13 }}>{detail.risk}</Text>
+            </View>
+            {!detail.sourceNewsLinks.length && <Text className="text-xs text-muted">직접 연결된 근거 기사 없이 제공된 시장 자료에 대한 AI 해석입니다.</Text>}
+          </View>
+        ) : <Text className="text-muted">현재 근거가 확인된 추천 후보가 아닙니다. 기업과 뉴스를 탐색할 수 있습니다.</Text>}
         <Text className="text-lg font-bold text-ink">내 포트폴리오와 비교</Text><Text className="text-ink">{portfolioContext(selected, portfolio)}</Text><Pressable accessibilityRole="button" onPress={() => { setSelected(null); onOpenPortfolio?.() }} className="min-h-12 justify-center"><Text className="text-primary">내 보유 자산 확인 →</Text></Pressable>
         <Text className="text-lg font-bold text-ink">관련 기사와 근거 확인</Text>{news.length ? news.map(article => <Pressable key={article.link} accessibilityRole="link" onPress={() => openLink(article.link)} className="py-2"><Text className="text-primary">{article.title} ↗</Text></Pressable>) : <Text className="text-muted">저장된 브리핑에서 연결되는 기사가 없습니다.</Text>}
         <Pressable accessibilityRole="button" onPress={() => { const name = selected.name; setSelected(null); onOpenNews?.(name) }} className="min-h-12 justify-center"><Text className="text-primary">이 기업의 보관 뉴스 검색 →</Text></Pressable>

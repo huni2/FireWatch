@@ -1,13 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
-import { Text, View } from 'react-native'
+import { ActivityIndicator, Pressable, Text, View } from 'react-native'
 import Toast from 'react-native-toast-message'
 import { ActionButton } from '@/components/ActionButton'
+import { CompanyAvatar } from '@/components/CompanyAvatar'
+import { FirewatchIcon } from '@/components/FirewatchIcon'
+import { useTheme } from '@/lib/theme'
 import { fetchSettings, searchStocks, updateSettings } from '@/lib/api'
 import { useSettings } from '../../settings/hooks/useSettings'
 import { stockName } from '../../../../../shared/stock-labels'
 
 // 이름만 있는 숨은 동작 대신 등록·해제와 처리 상태를 함께 표시한다.
 export function RecommendedStockList({ stocks }: { stocks: string[] }) {
+  const { colors } = useTheme()
   const { settings, loading, accept, reload } = useSettings(true)
   const [busy, setBusy] = useState<string | null>(null)
   const [resolved, setResolved] = useState<Record<string, string>>({})
@@ -41,7 +45,22 @@ export function RecommendedStockList({ stocks }: { stocks: string[] }) {
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>{stocks.map(name => {
       const ticker = resolved[name] ?? settings?.watchedStocks.find(symbol => stockName(symbol) === name || symbol === name)
       const watched = !!ticker && !!settings?.watchedStocks.includes(ticker)
-      return <ActionButton key={name} label={`${name} · ${watched ? '관심 해제' : '관심 추가'}`} onPress={() => void toggle(name)} disabled={!settings || busy !== null} busy={busy === name} />
+      const disabled = !settings || busy !== null
+      return (
+        <Pressable
+          key={name}
+          accessibilityRole="button"
+          accessibilityLabel={`${name} · ${watched ? '관심 해제' : '관심 추가'}`}
+          accessibilityState={{ disabled, busy: busy === name, selected: watched }}
+          disabled={disabled}
+          onPress={() => void toggle(name)}
+          style={{ flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 44, paddingVertical: 6, paddingLeft: 6, paddingRight: 14, borderRadius: 999, backgroundColor: colors.surface, borderWidth: 1, borderColor: watched ? colors.primary : colors.border, opacity: disabled && busy !== name ? 0.5 : 1 }}
+        >
+          <CompanyAvatar name={name} size={28} />
+          <Text style={{ fontSize: 14, fontWeight: '600', color: colors.text }}>{name}</Text>
+          {busy === name ? <ActivityIndicator size="small" color={colors.primary} /> : <FirewatchIcon name="selected" size={14} color={watched ? colors.primary : colors.muted} />}
+        </Pressable>
+      )
     })}</View>
     {!loading && !settings && <ActionButton label="관심 목록 다시 확인" onPress={() => void reload()} />}
   </View>
