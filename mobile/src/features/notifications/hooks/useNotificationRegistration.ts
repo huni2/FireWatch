@@ -27,8 +27,12 @@ export async function registerPushToken(): Promise<boolean> {
   }
 
   const existing = await Notifications.getPermissionsAsync()
-  const granted = existing.granted ? existing : await Notifications.requestPermissionsAsync()
+  const granted = existing.granted || existing.canAskAgain === false ? existing : await Notifications.requestPermissionsAsync()
   if (!granted.granted) return false
+  if (Platform.OS === 'android') {
+    const channel = await Notifications.getNotificationChannelAsync('default')
+    if (channel?.importance === Notifications.AndroidImportance.NONE) return false
+  }
 
   // EAS 프로젝트가 연결돼 있어야 발급된다 — 없으면 `npx eas init`으로 한 번 연결 필요(README 참고).
   const projectId = Constants.expoConfig?.extra?.eas?.projectId
@@ -44,7 +48,21 @@ export async function registerPushToken(): Promise<boolean> {
   return true
 }
 
-export async function hasRegisteredPush(): Promise<boolean> { return Boolean(await SecureStore.getItemAsync('firewatch-push-token')) }
+export type PushRegistrationStatus = 'off' | 'blocked' | 'on'
+
+export async function getPushRegistrationStatus(): Promise<PushRegistrationStatus> {
+  const permission = await Notifications.getPermissionsAsync()
+  if (!permission.granted) return permission.canAskAgain === false ? 'blocked' : 'off'
+  if (Platform.OS === 'android') {
+    const channel = await Notifications.getNotificationChannelAsync('default')
+    if (channel?.importance === Notifications.AndroidImportance.NONE) return 'blocked'
+  }
+  return await SecureStore.getItemAsync('firewatch-push-token') ? 'on' : 'off'
+}
+
+export async function hasRegisteredPush(): Promise<boolean> {
+  return await getPushRegistrationStatus() === 'on'
+}
 
 export async function unregisterPushToken(): Promise<void> {
   let token = await SecureStore.getItemAsync('firewatch-push-token')
