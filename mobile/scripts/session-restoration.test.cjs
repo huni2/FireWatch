@@ -11,7 +11,7 @@ function fixture({ saved, token = 'google-proof', renewFailure } = {}) {
   const module = { exports: {} };
   const source = ts.transpileModule(fs.readFileSync('src/lib/session.ts', 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
   vm.runInNewContext(source, { module, exports: module.exports, require(name) {
-    if (name === 'expo-secure-store') return { getItemAsync: async () => value, setItemAsync: async (_, next) => { value = next; }, deleteItemAsync: async () => { value = null; } };
+    if (name === './secureSessionStore') return { getItemAsync: async () => value, setItemAsync: async (_, next) => { value = next; }, deleteItemAsync: async () => { value = null; } };
     if (name === './googleSignIn') return { silentGoogleIdToken: async () => token };
     if (name === './api') return { renewGoogleSession: async (old, proof) => { calls++; assert.equal(old, calls === 1 ? 'expired' : 'renewed'); assert.equal(proof, 'google-proof'); await barrier; if (renewFailure) throw new Error('offline'); return { token: calls === 1 ? 'renewed' : 'renewed-again', expiresAt: new Date(Date.now() + 60000).toISOString() }; } };
     throw new Error(name);
