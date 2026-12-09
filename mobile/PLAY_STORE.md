@@ -1,5 +1,7 @@
 # FireWatch 모바일 — Play 스토어 제출 가이드
 
+**최신 제출 상태(2026-11-24)** — 일반 공개 프로덕션 업데이트 **1.0.21 / versionCode28**의 심사 요청을 완료했습니다. Console은 ‘검토 중인 변경사항’을 표시하며 빠른 자동 검사 완료 후 Google 심사로 전송합니다. 출시율 100%, 기존 대상 국가 유지, 관리형 게시 사용 중지입니다. 승인·스토어 반영은 아직 확인 전입니다. 기존 공개 버전은 1.0.19(26)입니다. [최종 AAB 및 제출 기록](../docs/deployment/play-121-20261124.json). 아래 2026-10-14 상태와 출시 초안은 과거 이력입니다.
+
 **현재 상태(2026-10-14)** — 최신 설치본은 **1.0.11 / versionCode 16**, 소스 `9035ed7a979ecae349071cd3133fe8c10950aa74`다. 로컬 빌드·동일 서명·파일·공개 다운로드·[소스 CI](https://github.com/huni2/FireWatch/actions/runs/38424209417)를 확인했다. [APK](https://github.com/huni2/FireWatch/releases/download/v1.0.11-android-preview/FireWatch-1.0.11-android.apk)는 직접 설치 테스트용이며 AAB가 아니다. 실제 Android 로그인·푸시·접근성과 Play 제출은 미확인이다. 추가 APK/AAB/EAS 빌드는 사용자 요청 전 실행하지 않는다. [설치 체크리스트](../docs/product/android-preview-20261009/checklist.md)와 [데이터 보안 초안](../docs/product/release-submission-review/data-safety-draft.md)을 대조한다.
 
 2026-10-13 공식 정책을 재확인한 제출 초안이다. 실제 설치 빌드, 서버 기록, SDK/서비스 제공자의 처리 내역을 대조한 뒤 Console 양식을 확정한다. 심사 통과나 법률 검토 완료를 의미하지 않는다.

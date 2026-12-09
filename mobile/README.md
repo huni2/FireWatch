@@ -2,6 +2,10 @@
 
 Expo + React Native + Expo Router 기반 앱. 웹과 동일한 백엔드를 사용하며 개인 포트폴리오, 시장 자료, 별도의 가상 게임, 공지·문의 화면을 제공한다.
 
+2026-11-24 Google Play **1.0.21 / versionCode28 일반 공개 업데이트의 심사 요청을 완료**했습니다. [게시 개요](https://play.google.com/console/u/0/developers/7263357163031980400/app/4972244557068130609/publishing)에 ‘검토 중인 변경사항’으로 표시되며, 자동 검사가 성공하면 Google 심사로 전송됩니다. 기존 대상 국가에 출시율 100%, 관리형 게시 사용 중지 상태입니다. 아직 승인·스토어 반영 완료는 아닙니다. 세로 화면 하드웨어 기능을 선택사항으로 선언해 Play 검사에서 발견된 설치 호환성 문제를 보완했습니다. [AAB·서명·검증·제출 기록](../docs/deployment/play-121-20261124.json). 실제 정기 알림 수신은 아래 기록처럼 여전히 해결되지 않았습니다.
+
+2026-11-24 로컬 검증 APK **1.0.20 / versionCode27**을 빌드하고 Samsung SM-F721N(Android 16)에 설치했습니다. 알림 켜기에서 권한 요청·기기 등록을 이어서 처리하고, 등록 후 수신 시간을 표시합니다. 브리핑·시계·알림 종 그림, 간결한 설정 화면, 다크 모드 링크 대비를 반영했습니다. 권한 창→등록 완료, 시간 추가·저장, 밝은/어두운 테마와 글자 130% 확대를 실기기에서 확인했습니다. 실제 푸시 도착은 23:08 KST까지 확인되지 않았으며, GitHub 정기 발송 작업이 설정된 15분보다 드물게 실행되는 문제가 관찰됐습니다. 임시 테스트 시간을 삭제·저장해 오전 8시만 남겼습니다. 정시 수신은 아직 해결 완료가 아닙니다. [검증 기록](../docs/deployment/notification-flow-20261124.json). 파일은 `dist/FireWatch-1.0.20-android.apk`이며 기존 직접 다운로드 키로 서명했습니다. GitHub 공개 릴리스·Play 업로드·서버 배포는 하지 않았습니다.
+
 2026-10-26 최신 공개 APK는 **1.0.15 / versionCode20**입니다. [APK 다운로드](https://github.com/huni2/FireWatch/releases/download/v1.0.15-android-preview/FireWatch-1.0.15-android.apk) · [릴리스·해시](https://github.com/huni2/FireWatch/releases/tag/v1.0.15-android-preview). 브리핑 전체 화면·일반 텍스트, 공통 패널 스크롤·키보드, 추천 근거·메모·뉴스 제목 잘림을 보완했습니다. 기존 직접 다운로드 앱과 같은 서명입니다. Play용 `dist/FireWatch-1.0.15-play.aab`도 검증했지만 Alpha 업로드는 브라우저 파일 접근 권한 때문에 미완료입니다. [현재 배포 기록](../docs/deployment/briefing-reading-20261026.md). 아래 1.0.14 이하 내용은 이전 이력입니다.
 
 ## Play 업로드용 AAB

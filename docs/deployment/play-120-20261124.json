@@ -1,0 +1,21 @@
+{
+  "version": "1.0.20",
+  "versionCode": 27,
+  "package": "com.firewatch.mobile",
+  "artifact": "mobile/dist/FireWatch-1.0.20-play.aab",
+  "bytes": 44663573,
+  "sha256": "c26957eab95ea6b741d33414e189f074f7c6e535cdb218e91fd9d3966dce253f",
+  "uploadCertificateSha256": "77e5b0f278e32c79bfe1d94607d6527cc60da4b930792be786b983cebdae99d9",
+  "previousUploadCertificateMatch": true,
+  "jarSignatureVerified": true,
+  "bundletoolValidated": true,
+  "manifestAndEmbeddedExpoConfigMatch": true,
+  "abis": ["armeabi-v7a", "arm64-v8a"],
+  "arm64Elf16KbAlignment": {"checkedLibraries": 25, "incompatibleLibraries": 0},
+  "easCloudBuildRequests": 0,
+  "track": "production",
+  "previousPublishedVersion": "26 (1.0.19)",
+  "consoleRelease": "https://play.google.com/console/u/0/developers/7263357163031980400/app/4972244557068130609/tracks/4697351510754161205/releases/2/prepare",
+  "status": "AAB accepted by Play, but pre-review check reported implied required portrait hardware. Unsubmitted draft removed from publishing changes and superseded by corrected version 1.0.21 (28). This version was not submitted for review or published.",
+  "knownUnresolvedIssue": "Scheduled briefing delivery is not verified. GitHub scheduler configured every 15 minutes showed multi-hour execution gaps. This release improves device registration and settings UI, not server dispatch reliability."
+}

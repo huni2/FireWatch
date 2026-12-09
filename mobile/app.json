@@ -2,7 +2,7 @@
   "expo": {
     "name": "FireWatch",
     "slug": "mobile",
-    "version": "1.0.19",
+    "version": "1.0.21",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": [
@@ -15,7 +15,7 @@
     },
     "android": {
       "package": "com.firewatch.mobile",
-      "versionCode": 26,
+      "versionCode": 28,
       "adaptiveIcon": {
         "backgroundColor": "#B94D0B",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -28,6 +28,7 @@
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
+      "./plugins/android-device-compatibility.cjs",
       "./plugins/android-release-size.cjs",
       "expo-router",
       [

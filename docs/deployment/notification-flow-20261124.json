@@ -1,0 +1,41 @@
+{
+  "version": "1.0.20",
+  "versionCode": 27,
+  "package": "com.firewatch.mobile",
+  "artifact": "mobile/dist/FireWatch-1.0.20-android.apk",
+  "bytes": 54640057,
+  "sha256": "3ab3c43376bad8ebfa59764d2b9d18857463717f7f20e1510b293b3534843557",
+  "certificateSha256": "c18ae134880984599cf09930fef6157a371fb6b4a28108c64478776fd614b0b2",
+  "build": {
+    "type": "local Gradle release APK, re-signed with existing direct-download key",
+    "cloudBuildsRequested": 0,
+    "status": "passed",
+    "productionApiConfigured": true,
+    "armAbis": ["armeabi-v7a", "arm64-v8a"],
+    "minifyAndShrinkResources": true
+  },
+  "validation": {
+    "notificationAndReleaseTests": {"passed": 19, "failed": 0},
+    "typescript": "passed",
+    "changedSourceLint": "passed",
+    "illustrationLightAndDarkRender": "passed",
+    "apkManifestVersion": "passed",
+    "apkExistingCertificateMatch": "passed",
+    "device": "Samsung SM-F721N, Android 16 / API 36",
+    "installation": "passed; installed package reports versionName 1.0.20 and versionCode 27; final contrast correction installed with adb install -r success",
+    "firstRunPermissionFlow": "passed on device: enable action displayed Android permission dialog; granting permission completed token registration and displayed the enabled schedule",
+    "scheduleSave": "passed on device; temporary 22:56 KST slot added for delivery verification, then removed and saved; final schedule is 08:00 only",
+    "lightAndDarkDeviceRender": "passed, including corrected footer link contrast",
+    "largeFontDeviceRender": "passed at font_scale 1.3; original font_scale 1.0 restored after test",
+    "remoteNotificationDelivery": "not observed through 2026-11-24 23:08 KST; no FireWatch notification records on device. GitHub scheduler configured every 15 minutes, but latest scheduled run still 2026-11-24 18:47 KST when checked after 23:07 KST. Previous runs were 2026-11-24 09:05 KST and 2026-11-23 21:17 KST. Scheduled delivery remains unresolved."
+  },
+  "scope": [
+    "Explicit notification enable action completes permission request and server token registration",
+    "Blocked permission opens OS settings and resumes registration on return",
+    "Unregistered devices show off state before schedule controls",
+    "Illustrated briefing, selected-time clock and enabled/disabled bell",
+    "Shortened settings copy and collapsed secondary information",
+    "Editable time rows and save action shown only for changes"
+  ],
+  "publication": "No GitHub release, Play submission or server deployment requested"
+}

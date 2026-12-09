@@ -36,3 +36,4 @@ CLAUDE.local.md
 # Local tool state and deployment cache.
 .bkit/
 .wrangler/
+.local-release/
