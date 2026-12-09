@@ -2,9 +2,13 @@ name: Validate code
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   backend:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - name: Start isolated PostgreSQL with registry fallback
@@ -46,6 +50,7 @@ jobs:
         run: docker rm -f firewatch-ci-postgres 2>/dev/null || true
   clients:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     strategy:
       matrix:
         client: [web, mobile]
