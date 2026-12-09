@@ -1,4 +1,4 @@
-import * as SecureStore from 'expo-secure-store'
+import * as SecureStore from './secureSessionStore'
 
 const key = 'firewatch-login-session'
 const accountListeners = new Set<() => void>()

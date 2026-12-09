@@ -3,7 +3,6 @@ import { ScreenActivity } from '@/lib/screenActivity'
 import { useTheme } from '@/lib/theme'
 // Android의 주요 이동을 하단에 고정하고 알림·상세 탐색 상태를 유지한다.
 import { router, Stack } from 'expo-router'
-import * as Notifications from 'expo-notifications'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { BackHandler, Pressable, ScrollView, Text, View } from 'react-native'
 import { PortfolioScreen } from '../portfolio/PortfolioScreen'
@@ -21,6 +20,7 @@ import { StocksScreen } from '../stocks/StocksScreen'
 import { FirewatchIcon } from '../../components/FirewatchIcon'
 import { FirewatchBrand } from '../../components/FirewatchBrand'
 import { ThemeToggle } from '@/components/ThemeToggle'
+import { useLastNotificationResponse } from '../notifications/hooks/useLastNotificationResponse'
 import type { FirewatchIconName } from '../../../../shared/firewatch-icons'
 
 type HomeTab = 'portfolio' | 'candidates' | 'brief' | 'stocks' | 'indices' | 'news' | 'short-term' | 'practice'
@@ -70,7 +70,7 @@ export function HomeScreen() {
   }, [activeTab, stockTarget.symbol, changeTab])
   const { briefing, cachedAt, loading, error, reload } = useLatestBriefing()
   const sheetRef = useRef<BriefingSheetRef>(null)
-  const lastNotificationResponse = Notifications.useLastNotificationResponse()
+  const lastNotificationResponse = useLastNotificationResponse()
   const handledNotification = useRef<string | null>(null)
 
   // 알림을 탭해서 앱이 열린 경우 홈 탭으로 전환하고 바텀시트를 자동으로 띄운다(Design §5.2 User Flow 2번).
