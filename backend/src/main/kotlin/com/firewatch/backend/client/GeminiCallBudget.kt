@@ -31,6 +31,7 @@ class GeminiCallBudget(private val jdbc: JdbcTemplate, private val transaction: 
     }
 }
 
-class GeminiCallException(val httpStatus: Int?, val budgetExhausted: Boolean, model: String, val requestAttempted: Boolean = true) :
+class GeminiCallException(val httpStatus: Int?, val budgetExhausted: Boolean, model: String, val requestAttempted: Boolean = true, responseBody: String? = null) :
     IllegalStateException(if (!requestAttempted) "GEMINI_DAILY_LIMIT: 오늘의 HTTP 호출 예산이 소진됐습니다."
-        else "${httpStatus ?: "GEMINI_UNAVAILABLE"} Gemini 호출 실패 (model=$model, dailyBudgetExhausted=$budgetExhausted)")
+        else "${httpStatus ?: "GEMINI_UNAVAILABLE"} Gemini 호출 실패 (model=$model, dailyBudgetExhausted=$budgetExhausted)" +
+            (responseBody?.let { ": ${it.take(500)}" } ?: ""))
