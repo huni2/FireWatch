@@ -6,7 +6,7 @@ import Toast from 'react-native-toast-message'
 import { ModalHeader } from '@/components/ModalHeader'
 import { ThemeSurface, useTheme } from '@/lib/theme'
 import { toastConfig } from '@/lib/toastConfig'
-import { briefingText } from '../../../../../shared/briefing-text'
+import { MarkdownLite } from '@/lib/markdownLite'
 
 import type { Briefing } from '@/lib/api'
 import { qualifiedRecommendations } from '../../../../../shared/discovery'
@@ -37,7 +37,7 @@ export function BriefingSheet({ ref, briefing }: BriefingSheetProps) {
             <Text className="text-lg font-bold text-ink">
               {`증시 요약 · 자료 기준 ${briefing.briefingDate}`}
             </Text>
-            <Text selectable className="text-base leading-7 text-ink">{briefingText(briefing.marketSummary)}</Text>
+            <MarkdownLite text={briefing.marketSummary} />
             {qualifiedRecommendations(briefing).length > 0 && (
               <RecommendedStockList stocks={qualifiedRecommendations(briefing).map(pick => pick.stockName)} />
             )}
