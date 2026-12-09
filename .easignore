@@ -8,6 +8,8 @@
 !mobile/assets/**
 !mobile/scripts
 !mobile/scripts/**
+!mobile/plugins
+!mobile/plugins/**
 !mobile/app.config.js
 !mobile/app.json
 !mobile/babel.config.js
