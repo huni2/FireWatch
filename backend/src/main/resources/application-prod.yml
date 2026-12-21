@@ -15,6 +15,12 @@ spring:
       idle-timeout: 60000
       max-lifetime: 600000
       connection-timeout: 10000
+      # 2026-12-21 — Render 무료 인스턴스의 콜드 JVM에서 Supabase 풀러로 보내는 첫 TLS
+      # 핸드셰이크가 SunJSSE 클래스 로딩 때문에 느려, 풀러 쪽 핸드셰이크 타임아웃보다 길어지면
+      # "Remote host terminated the handshake"로 끊기는 걸 겪음 — 재시작해도 매번 새 JVM이라
+      # 똑같이 재발(크래시 루프). 초기화 실패 시 바로 포기하지 않고 이 창 안에서 재시도하게 해서,
+      # TLS 클래스가 이미 로드된 두 번째 시도가 성공하도록 함.
+      initialization-fail-timeout: 30000
   sql:
     init:
       platform: postgresql
