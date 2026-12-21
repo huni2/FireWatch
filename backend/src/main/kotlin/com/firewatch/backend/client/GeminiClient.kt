@@ -112,7 +112,9 @@ class GeminiClient(
                 val transient = status in setOf(408, 500, 502, 503, 504) || cause is java.util.concurrent.TimeoutException ||
                     cause is org.springframework.web.reactive.function.client.WebClientRequestException
                 // 400 응답 본문(에러 사유)을 그대로 버리면 원인 추적이 안 돼 (2026-12-10 지적) — 응답 본문을 함께 남긴다.
-                if (!transient || exhausted || localAttempt == 1) throw GeminiCallException(status, exhausted || status in setOf(401, 403, 429), selectedModel, responseBody = webClientEx?.responseBodyAsString)
+                // 2026-12-21 — HTTP 에러가 아닌 예외(타임아웃·연결 실패 등)는 status가 null이라 responseBody도
+                // null이 되어 원인이 완전히 사라졌다 — cause를 체이닝하고 메시지도 폴백으로 남긴다.
+                if (!transient || exhausted || localAttempt == 1) throw GeminiCallException(status, exhausted || status in setOf(401, 403, 429), selectedModel, responseBody = webClientEx?.responseBodyAsString ?: "${cause.javaClass.simpleName}: ${cause.message}", cause = cause)
                 Thread.sleep(kotlin.random.Random.nextLong(1000, 2001))
             }
         }
