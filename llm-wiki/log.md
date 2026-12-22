@@ -9,6 +9,12 @@
 > **담당 태그**: `[BE]` 백엔드(Kotlin/Spring) 코드 · `[WEB]` 웹(React/AntD) 코드 · `[APP]` 모바일(React Native) 코드 · `[PROJ]` 위키·문서·설정 등 코드 외 작업.
 > 한 항목이 여러 영역을 건드렸다면 **항목을 쪼갠다** — 태그를 두 개 붙이지 않는다.
 
+## 2026-12-23
+
+- **[PROJ] 브리핑 스케줄러 폴링 429 — 원인 미해결로 재시도만 우선 적용**: 12/22에 "User-Agent 때문"으로 결론 내렸던 게 틀렸음을 확인 — UA를 바꿔도 GH Actions는 여전히 429. 같은 시각 cron-job.org 킵얼라이브 핑(별도 테스트, UA 안 바꿈)도 503(`x-render-routing: hibernate-wake-error`)으로 실패했고, **10분 뒤 재시도도 또 실패**해 "한 번의 콜드스타트 글리치"가 아니었다. 짧은 시간에 이 백엔드를 반복 테스트한 것 자체(헬스체크·JS fetch·curl·수동 워크플로 트리거·cron-job.org 설정 변경 등)가 Render의 남용 방지 쿨다운을 계속 갱신시켰을 가능성을 의심 중 — 1시간 이상 백엔드를 안 건드리고 cron-job.org 10분 핑만 조용히 두고 지켜보는 중(결과 미확인, 다음 세션에서 이어서 확인). cron-job.org의 `FireWatch Backend Keep-Alive` 킵얼라이브가 12/14부터 비활성 상태로 방치돼 있던 것도 발견해 재활성화함(알림 설정 자체는 이미 올바르게 돼 있었음).
+- **[BE] 브리핑 알림 요약 발췌 기능 뒤늦게 커밋**: 12/22 세션에서 구현·테스트까지 끝냈던 `summaryExcerpt`(PushService) 변경이 Play 제출 작업에 묻혀 커밋이 안 된 채 남아있던 걸 Stop 훅이 잡아서 발견 — 테스트 재확인 후 커밋.
+- **[PROJ] GH Actions 재시도 로직 커밋 — 근본 원인 미해결 명시**: 429 재시도(3회, 20초 간격)를 워크플로에 추가했지만, 코멘트에 "재시도로 해결됨"이라고 잘못 적었던 걸 커밋 전에 정정 — 실제로는 재시도도 실패했던 사례가 있어 미해결 상태임을 명시.
+
 ## 2026-12-22
 
 - **[APP] 1.0.24(versionCode 31) Play 프로덕션 제출 — 1.0.21(28) 이후 첫 제출**: 11/25 출시된 1.0.21(28) 이후 만들어진 1.0.22/23은 실기기 확인용일 뿐 제출된 적이 없었음. `app.json`/`package.json` 버전을 올리고(오늘 브리핑 UI 개선 포함), `expo prebuild --platform android --clean`으로 네이티브 프로젝트를 새로 생성한 뒤 `bundleRelease`로 AAB 빌드. 과정에서 두 가지 실제 문제를 발견·해결: ① `mobile/android/`가 gitignored라 prebuild가 만드는 기본 `build.gradle`엔 release 서명 분기가 없어 조용히 debug 서명됨 — `rootProject.file('keystore.properties')`(UTF-8 reader) 기반 분기를 다시 추가해야 했음(`project.file`이 아니라 `rootProject.file`이어야 app/ 모듈이 아니라 android/ 루트를 본다). ② 키스토어가 PKCS12 형식이라 `keytool -keypasswd`로 키 비밀번호만 못 바꾸고(`-storetype이 PKCS12인 경우 -keypasswd 명령은 지원하지 않습니다`), 기록돼 있던 비-ASCII "Key Password"는 애초에 bundletool이 거부하는 값이었음 — 실험으로 Store Password와 동일하게 쓰면 키 접근이 된다는 걸 확인(PKCS12는 키별 비밀번호를 따로 못 둠), `release-keystore-passwords.txt`도 정정. `jarsigner -verify`·`keytool -printcert`로 서명 인증서(CN=FireWatch)와 SHA256 지문이 기존 업로드 키와 정확히 일치함을 확인 후 Play Console 프로덕션 트랙에 업로드, 출시 노트 작성, "검토를 위해 변경사항 전송" 완료. `docs/deployment/android-aab-release.md`에 이 두 문제와 재발 방지 코드를 기록. 겪은 과정 중 `keytool -keypasswd` 스크립트를 사용자가 직접 실행하다 `sed`가 keytool 실패와 무관하게 돌면서 `release-keystore-passwords.txt`의 Key Password가 잘못된 값으로 한 번 덮어써졌는데(키스토어 파일 자체는 영향 없음), 이후 올바른 값("Store Password와 동일")으로 재정정함.
