@@ -25,9 +25,10 @@
 
 ## 열린 과제 — 백엔드(BE)
 
-### BE-48. 브리핑 스케줄러 폴링이 429로 반복 실패하는 근본 원인 조사
+### BE-48. 브리핑 스케줄러 폴링이 429/503으로 반복 실패하는 근본 원인 조사
 
-12/19부터 `Briefing Scheduler Poll`(GitHub Actions)이 거의 매번 429로 실패(`llm-wiki/log` 2026-12-22/23 참고). User-Agent 변경·재시도 추가 둘 다 확실한 해결로 확인 안 됨 — cron-job.org 킵얼라이브 핑도 같은 시각 503(`x-render-routing: hibernate-wake-error`)으로 실패했고 10분 뒤 재시도도 실패한 사례가 있다. 세션 중 반복 테스트 자체가 Render의 남용 방지 쿨다운을 계속 갱신시켰을 가능성을 의심 중이나 미확정. **다음 세션에서 확인할 것** — 1시간 이상 백엔드를 안 건드린 뒤 cron-job.org 킵얼라이브·GH Actions 둘 다 정상 복귀했는지, 안 됐다면 Render 유료 플랜 전환(무료 티어 자체의 절전 전환 불안정 회피) 검토.
+12/19부터 `Briefing Scheduler Poll`(GitHub Actions)과 cron-job.org 킵얼라이브가 반복 실패(`llm-wiki/log` 2026-12-22/23 참고). 2026-12-23 새벽 확인 — cron-job.org 킵얼라이브가 12/22 저녁~자정 사이 **26회 연속 503으로 또 자동 비활성화**(12/14와 같은 패턴). Render 이벤트 로그엔 그 시간대에 "Instance failed"가 전혀 없어 대시보드 기준으론 정상으로 보였다 — Render가 "떠 있지만 응답 없는 상태"를 장애로 기록 안 하는 것으로 보인다. 직접 curl로 찔러보니 복귀돼 있었고(원인·시점 불명) 킵얼라이브 재활성화 + GH Actions 수동 트리거 성공까지 확인했다.
+**남은 것** — User-Agent·재시도 추가 둘 다 이 패턴을 막는다는 확증 없음. **다음 세션에서 확인할 것**: 킵얼라이브가 또 26연속 실패로 비활성화되는지(그렇다면 재시도/UA로는 못 막는 구조적 문제), 됐다면 Render 유료 플랜 전환(무료 티어 절전 전환 자체의 불안정 회피) 검토. cron-job.org Notifications 탭에 "disabled because of too many failures" 알림이 이미 켜져 있으니, 다음에 꺼지면 이메일로 먼저 알 수 있을 것.
 
 ### BE-47. 한국투자증권 Open API로 국내 종목 실시간 시세 전환
 
