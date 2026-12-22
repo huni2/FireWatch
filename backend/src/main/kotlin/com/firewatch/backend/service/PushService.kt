@@ -98,8 +98,9 @@ class PushService(
         }
 
         val title = "FireWatch 오늘의 브리핑"
-        // 시장 요약을 잘라서 보여주면 어색하게 끊겨 보인다는 지적으로, 도착 알림만 보내고 내용은 앱에서 보게 한다.
-        val body = "오늘의 브리핑이 도착했어요! 지금 열어서 확인해보세요."
+        // 2026-12-10 지적으로 한 번 뺐던 요약을 2026-12-22 다시 요청받아 되돌림 — 이번엔 문장 단위로
+        // 잘라서 어색한 중간 절단을 피한다(summaryExcerpt 참고).
+        val body = summaryExcerpt(briefing.marketSummary)
 
         var totalTokens = 0
         var totalSuccess = 0
@@ -182,5 +183,20 @@ class PushService(
 
     companion object {
         private const val NOTIFICATION_BODY_MAX_LENGTH = 200
+
+        // 인사말("안녕하세요"/"오늘도"로 시작하는 줄)은 건너뛰고 첫 실질 문장부터 쓴다 — 모바일
+        // BriefingScreen의 헤드라인 추출과 같은 규칙. 글자 수로 뚝 자르면 어색하게 끊겨 보인다는
+        // 지적(2026-12-10)이 있었어서, 길면 마지막 문장부호까지만 남기고 그래도 없으면 마지막
+        // 공백까지만 남겨 단어 중간에 끊기지 않게 한다.
+        internal fun summaryExcerpt(marketSummary: String, maxLength: Int = NOTIFICATION_BODY_MAX_LENGTH): String {
+            val lines = marketSummary.split(Regex("\n+")).map { it.trim() }.filter { it.isNotEmpty() }
+            val body = lines.firstOrNull { !it.startsWith("안녕") && !it.startsWith("오늘도") } ?: lines.firstOrNull() ?: marketSummary.trim()
+            if (body.length <= maxLength) return body
+            val window = body.take(maxLength)
+            val sentenceEnd = Regex("[.!?]").findAll(window).lastOrNull()?.range?.last
+            if (sentenceEnd != null) return window.take(sentenceEnd + 1)
+            val wordEnd = window.lastIndexOf(' ')
+            return (if (wordEnd > 0) window.take(wordEnd) else window).trimEnd() + "…"
+        }
     }
 }

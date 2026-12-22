@@ -14,6 +14,7 @@ import com.firewatch.backend.entity.toWebPushSubscriptions
 import com.firewatch.backend.repository.UserSettingsRepository
 import io.mockk.every
 import io.mockk.mockk
+import io.mockk.slot
 import io.mockk.verify
 import org.junit.jupiter.api.Test
 import java.time.LocalDate
@@ -61,19 +62,36 @@ class PushServiceTest {
         UserSettings(pushTime = "08:00", fcmTokensRaw = fcmTokensRaw, webPushSubscriptionsRaw = webPushSubscriptionsRaw)
 
     @Test
-    fun `브리핑 알림은 두 채널 모두 도착 안내 고정 문구를 보내고 시장 요약 내용을 넣지 않는다`() {
+    fun `브리핑 알림은 인사말을 건너뛴 짧은 시장 요약을 그대로 보낸다`() {
         val row = dueRow(fcmTokensRaw = "token-a", webPushSubscriptionsRaw = listOf(subscriptionA).toJsonString())
         every { userSettingsRepository.findAll() } returns listOf(row)
         every { fcmSender.sendMulticast(any(), any(), any()) } returns FcmSendResult(1, emptyList())
         every { webPushSender.sendToAll(any(), any(), any()) } returns WebPushSendResult(1, emptyList())
-        val markdown = "## 오늘의 시장\n---\n**상승**과 __주의__\n- [기사](https://example.com)\n" + "추가 내용 ".repeat(100)
-        val expected = "오늘의 브리핑이 도착했어요! 지금 열어서 확인해보세요."
-        val report = Briefing(briefingDate = today, marketSummary = markdown, dataSourceStatus = DataSourceStatus.NORMAL)
+        val summary = "안녕하세요, 오늘의 투자 브리핑입니다.\n코스피가 상승 마감했습니다."
+        val report = Briefing(briefingDate = today, marketSummary = summary, dataSourceStatus = DataSourceStatus.NORMAL)
+        val expected = "코스피가 상승 마감했습니다."
 
         pushService.notifyDueUsers(report, now, windowMinutes, today)
 
         verify { fcmSender.sendMulticast(listOf("token-a"), "FireWatch 오늘의 브리핑", expected) }
         verify { webPushSender.sendToAll(listOf(subscriptionA), "FireWatch 오늘의 브리핑", expected) }
+    }
+
+    @Test
+    fun `긴 시장 요약은 단어 중간이 아니라 문장 경계에서 잘려 알림으로 간다`() {
+        val row = dueRow(fcmTokensRaw = "token-a")
+        every { userSettingsRepository.findAll() } returns listOf(row)
+        val summary = "코스피가 상승 마감했습니다. 나스닥도 올랐습니다. " + "x".repeat(300)
+        val report = Briefing(briefingDate = today, marketSummary = summary, dataSourceStatus = DataSourceStatus.NORMAL)
+
+        val sent = slot<String>()
+        every { fcmSender.sendMulticast(listOf("token-a"), "FireWatch 오늘의 브리핑", capture(sent)) } returns FcmSendResult(1, emptyList())
+
+        pushService.notifyDueUsers(report, now, windowMinutes, today)
+
+        assertEquals(true, sent.captured.length <= 200)
+        assertEquals(true, sent.captured.endsWith(".") || sent.captured.endsWith("…"))
+        assertEquals(false, sent.captured.contains("xxx"))
     }
 
     @Test
