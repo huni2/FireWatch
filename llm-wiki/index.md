@@ -9,7 +9,7 @@
 - [[OpenQuestions]] — 미결정·미검증 질문 (사용자 인증 모델 등)
 
 ## Summaries (요약층)
-- (없음 — 주제별 요약이 생기면 `Summaries/`에 추가하고 여기 링크)
+- [[Summaries/codebase-structure]] — 비개발자용 코드베이스 구조 설명(폴더별 역할, 핵심 파일)
 
 ## Decisions (ADR)
 - [[Decisions/0001-tech-stack-baseline]] — 기술 스택은 원본 명세서를 그대로 채택(bkit Enterprise 기본 템플릿 미사용)
