@@ -21,15 +21,25 @@
 - [[Decisions/0007-web-stack-and-cors]] — Web은 React 18+antd v5 고정, CORS 설정 추가(Design 누락분)
 - [[Decisions/0008-deployment-render-github-actions]] — 백엔드는 Oracle Cloud 대신 Render, GitHub Actions가 매일 외부에서 깨움
 - [[Decisions/0009-persistent-db-supabase]] — H2 파일 DB가 Render 슬립 사이클마다 초기화되는 걸 겪은 뒤 Supabase Postgres로 전환
+- [[Decisions/0010-rss-news-instead-of-gemini-grounding]] — Gemini Search Grounding 대신 RSS 피드로 실제 기사 링크 제공
+- [[Decisions/0011-gemini-no-grounding]] — Search Grounding을 빼고 이미 가진 데이터를 요약·해설시키는 방식으로 전환
+- [[Decisions/0012-public-distribution-device-identity]] — 공개 배포 전환: 기기별 익명 저장 기본, Google 계정 연동은 선택
+- [[Decisions/0013-portfolio-product-identity]] — 홈을 개인 포트폴리오 중심(목표·기간·성향·계좌 기반)으로 전환
+- [[Decisions/0014-game-price-consistency-and-orange-theme]] — 게임을 별개의 랜덤 턴제 가상투자 게임으로 분리, 짙은 바탕+오렌지 테마
+- [[Decisions/0015-bounded-collection-and-operator-alerts]] — 영속 수집 상태·제한 재시도·운영자 장애 푸시(무료 Render 통신 한도 고려)
+- [[Decisions/0016-sector-discovery-and-recommendation-evidence]] — 티커 노출 제거, 분야·기업 탐색과 근거(이유/위험/기사) 있는 개별 종목 추천 연결
+- [[Decisions/0017-game-pick-order-and-asset-history]] — 가상 픽 클릭을 매수 주문 선택에 반영, 자산별 턴 기록·평가손익 계산
+- [[Decisions/0018-game-pick-reasons-and-replay-art]] — 가상 픽 선정 이유·가격 드라이버 공개, 턴 복기 연출과 전용 마스코트 그래픽
+- [[Decisions/0019-immutable-recommendation-reports]] — 추천 분석을 날짜별 독립·불변 기록으로 보관, 과거 근거 소급 보충 금지
+- [[Decisions/0020-account-session-and-device-revocation]] — 연동 계정에 만료·폐기 가능한 세션(해시 저장, 30일 만료) 도입
+- [[Decisions/0021-operator-audit-access]] — 감사로그는 Google 이메일 인증된 지정 운영자만 접근 가능
 
 ## 상세 (Reference 정본)
 - [[Reference/README]] — 요구사항 정본은 `docs/specs/`의 원본 명세서 3종
 
-## bkit PDCA
-- Plan 완료: `docs/01-plan/features/firewatch.plan.md` (Phase 1 = backend+web)
-- Design 완료: `docs/02-design/features/firewatch.design.md` (Option C, 10-모듈 Session Guide)
-- Do: module-1~10 전부 완료, 배포까지 끝남 — **Phase 1(backend+web) 완전 종료**. 남은 건 Gemini 라이브 성공 재확인(BE-3, 레이트리밋 해소 후)과 Phase 2(모바일) 착수뿐.
-- 상태 확인: `/pdca status`.
-- Plan/Design/Do/Check/Report 문서는 `docs/01-plan/`, `docs/02-design/` 등 bkit 표준 경로에 별도 생성된다(이 위키가 대체하지 않음).
+## bkit (사용 중단, 2026-12-24)
+- `docs/01-plan/`·`docs/02-design/`의 Plan/Design 문서는 2026-08 스캐폴딩 당시 작성된 초기 스냅숏으로 더 이상 갱신되지 않는다 — 참고용으로만 남아 있다.
+- PDCA 진행 상태 추적은 실제로 기능하지 못해 이 프로젝트에서만 플러그인을 껐다. 상세 경위는 [[log]] 2026-12-24, `CLAUDE.md`의 "bkit 사용 중단" 절 참고.
+- 지금은 [[Next-Tasks]]가 과제 진행 상태의 유일한 정본이다.
 
 최근 변화: [[log]]

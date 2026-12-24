@@ -35,16 +35,13 @@ SessionStart 훅은 `### BE-` 또는 `### WEB-` 또는 `### APP-`로 시작하�
 
 ---
 
-# bkit PDCA와 llm-wiki의 관계
+# bkit 사용 중단 (2026-12-24)
 
-이 프로젝트는 **bkit(.bkit/) PDCA 워크플로**와 **llm-wiki(코드 옆 위키)**를 함께 쓴다. 역할이 다르다:
+이 프로젝트는 한때 **bkit(.bkit/) PDCA 워크플로**를 llm-wiki와 함께 쓰려 했으나, 실제로는 2026-08 스캐폴딩 이후 `docs/01-plan/`·`docs/02-design/`가 한 번도 갱신되지 않았고 `.bkit/state/`의 진행 상태도 매 파일 저장마다 `do` 단계로만 자동 기록될 뿐 `check`/`act`/`report`로 넘어간 적이 없었다 — 즉 공식 승인 절차로 기능하지 못하고 있었다. 반면 llm-wiki(`log.md`/`Next-Tasks.md`/`Decisions/`)는 세션마다 꾸준히 갱신되며 사실상 이 프로젝트의 유일한 진행 기록 역할을 해왔다. 이에 따라 bkit은 이 프로젝트에서만 비활성화했다(`.claude/settings.local.json`의 `enabledPlugins`, 플러그인 자체는 사용자 레벨에 그대로 설치돼 있어 다른 프로젝트에는 영향 없음). `.bkit/`(루트·`web/`·`llm-wiki/`) 상태 폴더는 삭제했다.
 
-- **bkit** — `docs/01-plan/`, `docs/02-design/` 등 표준 경로에 Plan/Design/Do/Check/Report 문서를 생성하고, `.bkit/state/`에 PDCA 진행 상태·체크포인트·감사 로그를 자동 축적한다. 기능 단위(feature)로 계획을 확정하고 승인 체크포인트를 거쳐 구현을 진행하는 **공식 절차**다. `/pdca status`, `/pdca plan {feature}`, `/pdca design {feature}` 등으로 조작한다.
-- **llm-wiki** — 세션 간 컨텍스트 연속성(오늘 뭘 했는지, 다음에 뭘 할지, 왜 이렇게 결정했는지)을 담당하는 **가벼운 기억층**이다. bkit 문서보다 빨리 갱신되고, 사람이 읽기 쉬운 서술형이다.
+`docs/01-plan/features/*.plan.md`·`docs/02-design/features/*.design.md`는 2026-08 스캐폴딩 당시 작성된 초기 스냅숏으로 **참고용으로만 남기고 더 이상 갱신하지 않는다** — 그 이후의 실제 요구사항 변화·설계 결정은 전부 llm-wiki에 있다.
 
-**우선순위(SoR)**: ① 코드 자체 ② `llm-wiki/Decisions/`의 ADR·`llm-wiki/Context.md` ③ `docs/01-plan/`·`docs/02-design/`의 bkit 문서 — 코드와 다르면 코드가 맞다.
-
-이 프로젝트는 bkit `enterprise` 스킬의 `init` 액션(Turborepo/FastAPI/K8s 템플릿)을 실행하지 않았다 — 근거는 [[llm-wiki/Decisions/0001-tech-stack-baseline]]. bkit은 PDCA 문서 워크플로만 쓰고, 실제 기술 스택은 원본 명세서(`docs/specs/`)를 따른다.
+**우선순위(SoR)**: ① 코드 자체 ② `llm-wiki/Decisions/`의 ADR·`llm-wiki/Context.md` — 코드와 다르면 코드가 맞다.
 
 ---
 
